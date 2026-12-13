@@ -618,6 +618,11 @@
     rsvpListo = true;
     document.body.classList.remove('sin-vuelo');
     if (alguno) Vuelo.rafaga($('.check', caja()), 6);
+
+    // Después de ver el "¡Gracias!", baja sola hasta la fiesta
+    setTimeout(() => {
+      $('#fiesta').scrollIntoView({ behavior: movReducido ? 'auto' : 'smooth', block: 'start' });
+    }, 2200);
   }
 
   /* ---------------- arranque ---------------- */
