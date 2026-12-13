@@ -496,7 +496,6 @@
             <label class="opcion"><input type="radio" name="p-${esc(p.id)}" value="si" ${si ? 'checked' : ''}><span class="op-si">Asistiré</span></label>
             <label class="opcion"><input type="radio" name="p-${esc(p.id)}" value="no" ${no ? 'checked' : ''}><span class="op-no">No podré</span></label>
           </div>
-          <div class="nota"><input class="campo" type="text" maxlength="200" placeholder="Alergias o comentarios (opcional)" value="${esc(p.nota)}"></div>
         </div>`;
     });
 
@@ -534,7 +533,7 @@
         id: row.dataset.id,
         nombre: row.dataset.nombre,
         asiste: marcado ? marcado.value === 'si' : null,
-        nota: marcado && marcado.value === 'si' ? $('.nota input', row).value.trim() : ''
+        nota: ''
       };
     });
   }
