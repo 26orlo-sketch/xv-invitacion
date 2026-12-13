@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis XV años · Monse</title>
+  <meta name="description" content="Te invito a celebrar mis XV años · Sábado 30 de enero, 2027">
+  <meta name="theme-color" content="#0d2144">
+
+  <!-- Vista previa al compartir por WhatsApp / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mis XV años · Monse">
+  <meta property="og:description" content="Sábado 30 de enero, 2027 · ¡Te invito a celebrar conmigo!">
+  <meta property="og:url" content="https://26orlo-sketch.github.io/xv-invitacion/">
+  <meta property="og:image" content="https://26orlo-sketch.github.io/xv-invitacion/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="cerrado">
+
+  <!-- ============ PORTADA: SOBRE ============ -->
+  <div id="portada" class="portada" aria-label="Abrir invitación">
+    <div class="cielo-estrellas" data-estrellas="60"></div>
+    <div class="portada-contenido">
+      <p class="portada-para">Una invitación especial para</p>
+      <p class="portada-nombre" id="portadaNombre">ti</p>
+
+      <button class="sobre" id="sobre" type="button" aria-label="Toca para abrir la invitación">
+        <span class="sobre-fondo"></span>
+        <span class="sobre-carta">
+          <span class="carta-xv">XV</span>
+          <span class="carta-nombre">Monse</span>
+        </span>
+        <span class="sobre-frente"></span>
+        <span class="sobre-solapa"></span>
+        <span class="sello" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100" class="sello-mariposa"><use href="#mariposa-simbolo"/></svg>
+        </span>
+      </button>
+
+      <p class="portada-toca"><span>Toca el sobre para abrir</span></p>
+    </div>
+  </div>
+
+  <!-- Botón de música -->
+  <button class="btn-musica" id="btnMusica" type="button" aria-label="Pausar música" hidden>
+    <span class="eq"><i></i><i></i><i></i><i></i></span>
+    <svg class="icono-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- Capa de mariposas volando -->
+  <div class="vuelo" id="vuelo" aria-hidden="true"></div>
+
+  <main id="invitacion">
+
+    <!-- ============ INICIO ============ -->
+    <section class="hero" id="inicio">
+      <div class="cielo-estrellas" data-estrellas="90"></div>
+      <div class="hero-contenido">
+        <p class="hero-sub" data-reveal="arriba">Mis XV años</p>
+        <h1 class="hero-nombre" data-reveal="zoom">Monse</h1>
+
+        <div class="arco" data-reveal="zoom" style="--d:.3s">
+          <div class="arco-marco">
+            <img src="assets/img/monse-bailarina.jpg" alt="Monse de niña bailando ballet" width="900" height="1600">
+          </div>
+          <span class="flor-esquina izq" data-flor></span>
+          <span class="flor-esquina der" data-flor></span>
+          <span class="mariposa-posada" style="--x:82%;--y:4%;--s:44px" data-mariposa></span>
+        </div>
+
+        <p class="hero-fecha" data-reveal="arriba" style="--d:.5s">Sábado · 30 · Enero · 2027</p>
+      </div>
+      <a class="bajar" href="#bienvenida" aria-label="Seguir bajando"><span></span></a>
+    </section>
+
+    <!-- ============ BIENVENIDA ============ -->
+    <section class="seccion bienvenida" id="bienvenida">
+      <div class="divisor" data-divisor></div>
+
+      <div class="para-quien" id="paraQuien" hidden data-reveal="arriba">
+        <span>Esta invitación es para</span>
+        <strong id="nombreInvitacion"></strong>
+      </div>
+
+      <!-- TEXTO EDITABLE: bienvenida -->
+      <p class="poema" data-reveal="arriba">
+        Hay sueños que se bordan con hilos de tiempo
+        y momentos que llegan para quedarse en el corazón.
+      </p>
+      <p class="poema" data-reveal="arriba" style="--d:.15s">
+        Hoy cierro con ternura el cuento de mi infancia
+        y abro, con ilusión, las páginas de una nueva historia.
+      </p>
+      <p class="poema destacado" data-reveal="arriba" style="--d:.3s">
+        Me haría muy feliz que estés presente para vivirla conmigo.
+      </p>
+
+      <div class="con-mama" data-reveal="zoom" style="--d:.2s">
+        <span class="etiqueta">Junto a mi mamá</span>
+        <span class="nombre-mama">Stella Cordero Badilla</span>
+        <span class="etiqueta">tengo el honor de invitarte a celebrar mis quince años</span>
+      </div>
+    </section>
+
+    <!-- ============ CUENTA REGRESIVA ============ -->
+    <section class="seccion cuenta" id="cuenta">
+      <div class="reloj-deco" data-reveal="zoom" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="reloj-aro"/><g class="reloj-marcas"></g><line x1="50" y1="50" x2="50" y2="20" class="reloj-hora"/><line x1="50" y1="50" x2="50" y2="12" class="reloj-min"/><circle cx="50" cy="50" r="3.5" class="reloj-centro"/></svg>
+      </div>
+      <h2 class="titulo" data-reveal="arriba">Falta muy poquito</h2>
+      <p class="subtitulo" data-reveal="arriba">Como en los cuentos, el reloj ya marca la cuenta hacia el momento mágico</p>
+
+      <div class="contador" id="contador" data-reveal="arriba" style="--d:.2s">
+        <div class="cifra"><span id="cDias">00</span><small>días</small></div>
+        <div class="cifra"><span id="cHoras">00</span><small>horas</small></div>
+        <div class="cifra"><span id="cMin">00</span><small>min</small></div>
+        <div class="cifra"><span id="cSeg">00</span><small>seg</small></div>
+      </div>
+      <p class="contador-hoy" id="contadorHoy" hidden>¡Hoy es el gran día! ✨</p>
+    </section>
+
+    <!-- ============ HISTORIA ============ -->
+    <section class="seccion historia" id="historia">
+      <h2 class="titulo" data-reveal="arriba">Un poquito de mi historia</h2>
+      <div class="polaroids">
+        <figure class="polaroid p1" data-reveal="izq">
+          <img src="assets/img/monse-bebe.jpg" alt="Monse de bebé sonriendo" width="540" height="960" loading="lazy">
+          <figcaption>Ayer, una niña que soñaba…</figcaption>
+        </figure>
+        <figure class="polaroid p2" data-reveal="der" style="--d:.2s">
+          <img src="assets/img/monse-bailarina.jpg" alt="Monse de niña con tutú rosado" width="900" height="1600" loading="lazy">
+          <figcaption>…bailando entre tules y coronas</figcaption>
+        </figure>
+      </div>
+      <p class="poema destacado" data-reveal="arriba">Hoy, lista para escribir mi propio cuento.</p>
+    </section>
+
+    <!-- ============ DETALLES ============ -->
+    <section class="seccion detalles" id="detalles">
+      <div class="divisor" data-divisor></div>
+      <h2 class="titulo" data-reveal="arriba">¿Cuándo y dónde?</h2>
+
+      <div class="tarjetas">
+        <article class="tarjeta" data-reveal="arriba">
+          <div class="tarjeta-icono"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Fecha</h3>
+          <p data-cfg="fechaTexto"></p>
+        </article>
+        <article class="tarjeta" data-reveal="arriba" style="--d:.1s">
+          <div class="tarjeta-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Hora</h3>
+          <p data-cfg="horaTexto"></p>
+        </article>
+        <article class="tarjeta ancha" data-reveal="arriba" style="--d:.2s">
+          <div class="tarjeta-icono"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3 data-cfg="lugar.nombre"></h3>
+          <p data-cfg="lugar.direccion"></p>
+          <div class="botones">
+            <a class="btn" id="btnMapa" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-borde" id="btnCalendario" target="_blank" rel="noopener">Agregar a mi calendario</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VESTIMENTA ============ -->
+    <section class="seccion vestimenta" id="vestimenta">
+      <h2 class="titulo" data-reveal="arriba">Código de vestimenta</h2>
+      <!-- TEXTO EDITABLE: vestimenta -->
+      <p class="texto" data-reveal="arriba">
+        Ven como te sientas más elegante para esta noche especial.
+        Solo te pedimos, con mucho cariño, reservar los tonos
+        <strong>azul celeste</strong> y <strong>blanco</strong> para la quinceañera.
+      </p>
+      <div class="muestras" data-reveal="zoom" style="--d:.15s">
+        <div class="muestra"><span class="color celeste"></span><small>Celeste</small></div>
+        <div class="muestra"><span class="color blanco"></span><small>Blanco</small></div>
+        <div class="reservado">Reservados para Monse <span class="mini-mariposa" data-mariposa></span></div>
+      </div>
+    </section>
+
+    <!-- ============ REGALOS ============ -->
+    <section class="seccion regalos" id="regalos">
+      <div class="divisor" data-divisor></div>
+      <h2 class="titulo" data-reveal="arriba">Un detalle con cariño</h2>
+      <!-- TEXTO EDITABLE: regalos -->
+      <p class="texto" data-reveal="arriba">
+        Lo más valioso para mí es que estés a mi lado en este día;
+        tu presencia es, de verdad, mi mejor regalo.
+      </p>
+      <p class="texto" data-reveal="arriba" style="--d:.1s">
+        Si además deseas tener un detalle conmigo, con gratitud recibiré
+        tu muestra de cariño en sobre, que me ayudará a hacer realidad
+        los sueños que empiezan con esta nueva etapa.
+      </p>
+
+      <div class="tarjetas">
+        <article class="tarjeta" data-reveal="izq">
+          <div class="tarjeta-icono"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2-4h14l2 4M12 9v11M9 13h6"/></svg></div>
+          <h3>Cofre de los deseos</h3>
+          <p>En la recepción habrá un cofre donde podrás dejar tu sobre.</p>
+        </article>
+        <article class="tarjeta" data-reveal="der" style="--d:.1s">
+          <div class="tarjeta-icono"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div>
+          <h3>SINPE Móvil</h3>
+          <p class="sinpe-num" data-cfg="sinpe.mostrar"></p>
+          <div class="botones">
+            <button class="btn" type="button" id="btnCopiar">Copiar número</button>
+            <a class="btn btn-borde" id="btnAvisar" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+          </div>
+          <p class="nota-peq">Si eliges esta opción, avísanos al realizarla para poder agradecerte.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONFIRMACIÓN ============ -->
+    <section class="seccion rsvp" id="confirmar">
+      <h2 class="titulo" data-reveal="arriba">Confirma tu asistencia</h2>
+      <p class="subtitulo" data-reveal="arriba">Por favor confírmanos antes del <strong data-cfg="fechaLimiteTexto"></strong></p>
+
+      <div class="rsvp-caja" id="rsvp" data-reveal="arriba" style="--d:.1s">
+        <!-- El contenido lo genera app.js -->
+        <div class="rsvp-estado"><span class="cargando"></span><p>Cargando tu invitación…</p></div>
+      </div>
+    </section>
+
+    <!-- ============ FIESTA / DESPEDIDA ============ -->
+    <section class="fiesta" id="fiesta">
+      <div class="luces" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="confeti" id="confeti" aria-hidden="true"></div>
+      <div class="fiesta-contenido">
+        <!-- TEXTO EDITABLE: despedida -->
+        <p class="fiesta-pre" data-reveal="arriba">Gracias por ser parte de mi historia</p>
+        <h2 class="fiesta-titulo" data-reveal="zoom">¡Que empiece<br>la fiesta!</h2>
+        <p class="fiesta-texto" data-reveal="arriba" style="--d:.15s">
+          Después de los momentos más emotivos llega lo mejor:
+          música, baile y muchas risas para celebrar juntos
+          un día que guardaré para siempre en mi corazón.
+        </p>
+        <p class="fiesta-texto" data-reveal="arriba" style="--d:.3s">
+          Prepárate para bailar hasta que el reloj marque la medianoche…
+          <strong>¡y un poquito más!</strong>
+        </p>
+        <p class="fiesta-firma" data-reveal="zoom" style="--d:.4s">Te espero · Monse</p>
+        <p class="fiesta-fecha" data-reveal="arriba" style="--d:.5s">30 · 01 · 2027</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Símbolo de mariposa (sello) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gAlaSello" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e6f3"/></linearGradient>
+    </defs>
+    <symbol id="mariposa-simbolo" viewBox="-50 -50 100 100">
+      <g fill="url(#gAlaSello)" stroke="#fff" stroke-width="1.5">
+        <path d="M0,-4 C10,-30 40,-40 44,-22 C47,-8 30,2 0,2 Z"/>
+        <path d="M0,2 C20,2 36,10 30,26 C24,38 8,30 0,8 Z"/>
+        <path d="M0,-4 C-10,-30 -40,-40 -44,-22 C-47,-8 -30,2 0,2 Z"/>
+        <path d="M0,2 C-20,2 -36,10 -30,26 C-24,38 -8,30 0,8 Z"/>
+      </g>
+      <ellipse cx="0" cy="2" rx="2.4" ry="13" fill="#fff"/>
+    </symbol>
+  </svg>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
