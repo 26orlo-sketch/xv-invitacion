@@ -596,6 +596,15 @@
     }
   }
 
+  function bajarAlFinal() {
+    const fondo = () => document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: fondo(), behavior: movReducido ? 'auto' : 'smooth' });
+    // Por si la página cambió de alto mientras bajaba, se asegura de quedar abajo del todo
+    setTimeout(() => {
+      if (Math.abs(window.scrollY - fondo()) > 4) window.scrollTo({ top: fondo(), behavior: 'auto' });
+    }, 1600);
+  }
+
   function listaResumen(personas) {
     return '<ul class="resumen-lista">' + personas.map(p =>
       `<li><span>${esc(p.nombre)}</span><strong>${p.estado === 'asiste' ? 'Asistirá 💙' : p.estado === 'no asiste' ? 'No asistirá' : 'Pendiente'}</strong></li>`
@@ -619,10 +628,8 @@
     document.body.classList.remove('sin-vuelo');
     if (alguno) Vuelo.rafaga($('.check', caja()), 6);
 
-    // Después de ver el "¡Gracias!", baja sola hasta la fiesta
-    setTimeout(() => {
-      $('#fiesta').scrollIntoView({ behavior: movReducido ? 'auto' : 'smooth', block: 'start' });
-    }, 2200);
+    // Después de ver el "¡Gracias!", baja sola hasta el final de la página (despedida completa)
+    setTimeout(bajarAlFinal, 2200);
   }
 
   /* ---------------- arranque ---------------- */
