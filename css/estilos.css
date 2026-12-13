@@ -151,10 +151,11 @@ a { color: inherit; }
 /* ================= MARIPOSAS ================= */
 .vuelo { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 .mariposa { --ala1: #a9d6f5; --ala2: #dcefff; --borde: #7ea6cf; --vel: .32s; overflow: visible; }
-.mariposa .ala { transform-box: view-box; transform-origin: 50% 50%; animation: aleteo var(--vel) ease-in-out infinite alternate; }
-.mariposa .ala-der { animation-name: aleteo-der; }
-@keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.18); } }
-@keyframes aleteo-der { from { transform: scaleX(1); } to { transform: scaleX(.18); } }
+/* Cada ala se pliega hacia el cuerpo (centro): la izquierda desde su borde derecho, la derecha desde su borde izquierdo */
+.mariposa .ala { transform-box: fill-box; animation: aleteo var(--vel) ease-in-out infinite alternate; }
+.mariposa .ala-izq { transform-origin: 100% 50%; }
+.mariposa .ala-der { transform-origin: 0% 50%; }
+@keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.15); } }
 .mariposa .sup { fill: var(--ala1); stroke: var(--borde); stroke-width: 1.4; }
 .mariposa .inf { fill: var(--ala2); stroke: var(--borde); stroke-width: 1.4; }
 .mariposa .punto { fill: #fff; opacity: .85; }
