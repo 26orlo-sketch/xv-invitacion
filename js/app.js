@@ -484,8 +484,10 @@
 
     const varias = d.personas.length > 1;
     let html = `<div class="rsvp-encabezado"><span>Invitación para</span><strong>${esc(d.invitacion)}</strong></div>`;
-    if (yaRespondio) html += `<div class="rsvp-banner">Ya recibimos tu respuesta 💙 Puedes cambiarla cuando quieras hasta el ${esc(CFG.fechaLimiteTexto)}.</div>`;
-    else if (varias) html += `<div class="rsvp-banner">Cada persona confirma por separado: marca quién podrá acompañarnos.</div>`;
+    const pendientes = d.personas.filter(p => p.estado === 'pendiente').length;
+    if (yaRespondio && pendientes && varias) html += `<div class="rsvp-banner">Ya recibimos parte de tu respuesta 💙 Puedes completar o cambiar la de cada persona hasta el ${esc(CFG.fechaLimiteTexto)}.</div>`;
+    else if (yaRespondio) html += `<div class="rsvp-banner">Ya recibimos tu respuesta 💙 Puedes cambiarla cuando quieras hasta el ${esc(CFG.fechaLimiteTexto)}.</div>`;
+    else if (varias) html += `<div class="rsvp-banner">Cada persona confirma por separado. Si alguien todavía no sabe, déjalo sin marcar y confirma después con este mismo enlace.</div>`;
 
     d.personas.forEach(p => {
       const si = p.estado === 'asiste', no = p.estado === 'no asiste';
@@ -502,10 +504,11 @@
     html += `
       <div class="rsvp-mensaje">
         <label for="rsvpMensaje">Un mensaje para ${esc(CFG.quinceanera)} <small style="color:var(--plata-osc)">(opcional)</small></label>
+        ${d.mensaje ? '<span class="ayuda">Tu mensaje anterior está guardado aquí; puedes agregarle algo más.</span>' : ''}
         <textarea id="rsvpMensaje" class="campo" rows="3" maxlength="500" placeholder="Escribe unas palabras bonitas…">${esc(d.mensaje)}</textarea>
       </div>
       <div class="rsvp-pie">
-        <button class="btn" type="button" id="btnEnviar">${yaRespondio ? 'Actualizar mi respuesta' : 'Enviar confirmación'}</button>
+        <button class="btn" type="button" id="btnEnviar">${yaRespondio ? 'Actualizar respuesta' : 'Enviar respuesta'}</button>
         <p class="rsvp-falta" id="rsvpFalta"></p>
         <p class="rsvp-error" id="rsvpError" role="alert"></p>
       </div>`;
@@ -538,21 +541,24 @@
     });
   }
 
+  // Se puede enviar con al menos una persona respondida; las demás confirman después
   function validar() {
     const r = leerFormulario();
+    const respondidas = r.filter(x => x.asiste !== null).length;
     const faltan = r.filter(x => x.asiste === null).map(x => x.nombre);
-    $('#btnEnviar').disabled = faltan.length > 0;
-    $('#rsvpFalta').textContent = faltan.length
-      ? (r.length > 1 ? 'Falta responder por: ' + faltan.join(', ') : 'Elige una opción para continuar')
-      : '';
-    return faltan.length === 0;
+    $('#btnEnviar').disabled = respondidas === 0;
+    let txt = '';
+    if (respondidas === 0) txt = r.length > 1 ? 'Marca la respuesta de al menos una persona' : 'Elige una opción para continuar';
+    else if (faltan.length) txt = 'Sin responder por ahora: ' + faltan.join(', ') + '. Podrán confirmar después con este mismo enlace.';
+    $('#rsvpFalta').textContent = txt;
+    return respondidas > 0;
   }
 
   async function enviar() {
     if (!validar()) return;
     const btn = $('#btnEnviar');
     const error = $('#rsvpError');
-    const respuestas = leerFormulario();
+    const respuestas = leerFormulario().filter(r => r.asiste !== null);
     const mensaje = $('#rsvpMensaje').value.trim();
     const cuerpo = {
       codigo: CODIGO,
@@ -613,13 +619,15 @@
 
   function mostrarGracias(respuestas) {
     const alguno = respuestas.some(r => r.asiste);
+    const hayPendientes = datosInvitacion.personas.some(p => p.estado === 'pendiente');
     caja().innerHTML = `
       <div class="rsvp-estado">
         <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <p style="font-family:var(--script);font-size:2.4rem;color:var(--azul);line-height:1.1">¡Gracias!</p>
         <p>${alguno ? 'Te esperamos con mucha ilusión para celebrar juntos ✨' : 'Te vamos a extrañar mucho. Gracias por avisarnos 💙'}</p>
         ${listaResumen(datosInvitacion.personas)}
-        <button class="btn btn-borde" type="button" id="btnModificar">Modificar respuesta</button>
+        ${hayPendientes ? `<p class="rsvp-pendiente">Quienes aún no han respondido pueden hacerlo después con este mismo enlace, hasta el ${esc(CFG.fechaLimiteTexto)}.</p>` : ''}
+        <button class="btn btn-borde" type="button" id="btnModificar">${hayPendientes ? 'Completar o modificar' : 'Modificar respuesta'}</button>
       </div>`;
     $('#btnModificar').addEventListener('click', () => {
       rsvpListo = false; document.body.classList.add('sin-vuelo'); dibujarFormulario();

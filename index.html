@@ -41,7 +41,7 @@
         <span class="sobre-frente"></span>
         <span class="sobre-solapa"></span>
         <span class="sello" aria-hidden="true">
-          <svg viewBox="-50 -50 100 100" class="sello-mariposa"><use href="#mariposa-simbolo"/></svg>
+          <span class="sello-mariposa" data-mariposa></span>
         </span>
       </button>
 
@@ -177,13 +177,27 @@
       <!-- TEXTO EDITABLE: vestimenta -->
       <p class="texto" data-reveal="arriba">
         Ven como te sientas más elegante para esta noche especial.
-        Solo te pedimos, con mucho cariño, reservar los tonos
-        <strong>azul celeste</strong> y <strong>blanco</strong> para la quinceañera.
       </p>
-      <div class="muestras" data-reveal="zoom" style="--d:.15s">
+
+      <div class="atencion" data-reveal="zoom" style="--d:.1s" role="note">
+        <div class="atencion-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 1.8 20.5h20.4L12 3.2z"/><path d="M12 9.5v5.2"/><circle cx="12" cy="17.6" r=".9"/></svg>
+        </div>
+        <p class="atencion-titulo">Importante</p>
+        <p class="atencion-texto">
+          Por favor, <strong>NO</strong> vistas de color
+          <span class="color-prohibido">azul</span>,
+          <span class="color-prohibido">celeste</span> ni
+          <span class="color-prohibido">blanco</span>.
+        </p>
+        <p class="atencion-nota">Estos tonos están reservados únicamente para la quinceañera.</p>
+      </div>
+
+      <div class="muestras" data-reveal="zoom" style="--d:.2s">
+        <div class="muestra"><span class="color azul"></span><small>Azul</small></div>
         <div class="muestra"><span class="color celeste"></span><small>Celeste</small></div>
         <div class="muestra"><span class="color blanco"></span><small>Blanco</small></div>
-        <div class="reservado">Reservados para Monse <span class="mini-mariposa" data-mariposa></span></div>
+        <div class="reservado">Reservados solo para Monse <span class="mini-mariposa" data-mariposa></span></div>
       </div>
     </section>
 
@@ -257,21 +271,6 @@
 
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-  <!-- Símbolo de mariposa (sello) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="gAlaSello" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e6f3"/></linearGradient>
-    </defs>
-    <symbol id="mariposa-simbolo" viewBox="-50 -50 100 100">
-      <g fill="url(#gAlaSello)" stroke="#fff" stroke-width="1.5">
-        <path d="M0,-4 C10,-30 40,-40 44,-22 C47,-8 30,2 0,2 Z"/>
-        <path d="M0,2 C20,2 36,10 30,26 C24,38 8,30 0,8 Z"/>
-        <path d="M0,-4 C-10,-30 -40,-40 -44,-22 C-47,-8 -30,2 0,2 Z"/>
-        <path d="M0,2 C-20,2 -36,10 -30,26 C-24,38 -8,30 0,8 Z"/>
-      </g>
-      <ellipse cx="0" cy="2" rx="2.4" ry="13" fill="#fff"/>
-    </symbol>
-  </svg>
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>

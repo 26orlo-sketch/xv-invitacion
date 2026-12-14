@@ -89,7 +89,7 @@ a { color: inherit; }
   transition: transform 1s cubic-bezier(.2,.8,.2,1) .7s;
   box-shadow: inset 0 0 0 2px #e3edf7;
 }
-.carta-xv { font-family: var(--serif); letter-spacing: .4em; color: var(--plata-osc); font-size: .9rem; padding-left: .4em; }
+.carta-xv { font-family: var(--serif); letter-spacing: .4em; color: var(--plata-osc); font-size: .9rem; padding-left: .4em; margin-bottom: 12px; }
 .carta-nombre { font-family: var(--script); font-size: 2.6rem; color: var(--azul); line-height: 1; }
 .sobre-frente {
   z-index: 3;
@@ -119,8 +119,9 @@ a { color: inherit; }
   display: grid; place-items: center;
   transition: opacity .4s ease, transform .4s ease;
 }
-.sello-mariposa { width: 40px; height: 40px; animation: aleteo-sello 1.6s ease-in-out infinite; }
-@keyframes aleteo-sello { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.7); } }
+.sello-mariposa { width: 42px; height: 42px; display: block; }
+.sello-mariposa svg { width: 100%; height: 100%; display: block; }
+.sello .sello-mariposa .mariposa.mariposa { --ala1: #ffffff; --ala2: #e3f1fc; --borde: #7c93ae; --vel: .9s; }
 
 .portada.abriendo .sobre { animation: none; }
 .portada.abriendo .sello { opacity: 0; transform: scale(.4); }
@@ -206,7 +207,7 @@ a { color: inherit; }
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
 .hero-contenido { position: relative; z-index: 2; }
-.hero-sub { font-size: .8rem; letter-spacing: .45em; text-transform: uppercase; color: var(--celeste-2); padding-left: .45em; }
+.hero-sub { font-size: .8rem; letter-spacing: .45em; text-transform: uppercase; color: var(--celeste-2); padding-left: .45em; margin-bottom: 15px; }
 .hero-nombre {
   font-family: var(--script); font-weight: 400;
   font-size: clamp(5rem, 26vw, 8.5rem); line-height: 1.05; margin: 4px 0 18px;
@@ -501,3 +502,39 @@ a { color: inherit; }
 .mini-mariposa .mariposa { --vel: .7s; }
 .polaroid.p2 { margin-left: 2px; }
 .polaroid figcaption { font-size: 1.2rem; }
+
+
+/* ---- ajustes 13 dic ---- */
+/* menos espacio entre "Hoy, lista para escribir mi propio cuento." y la sección siguiente */
+.historia { padding-bottom: 16px; }
+.historia .poema.destacado { margin-bottom: 0; }
+.detalles { padding-top: 40px; }
+@media (min-width: 760px) { .historia { padding-bottom: 24px; } .detalles { padding-top: 56px; } }
+
+/* vestimenta: aviso de colores reservados */
+.atencion {
+  margin: 8px auto 26px; max-width: 440px; padding: 22px 20px 20px;
+  background: linear-gradient(160deg, #f3f9ff 0%, #dcedfb 100%);
+  border: 1.5px solid #7fb2e3; border-radius: 20px;
+  box-shadow: 0 14px 30px -18px rgba(29,79,140,.45);
+}
+.atencion-icono { width: 46px; height: 46px; margin: 0 auto 6px; animation: atencion 2.4s ease-in-out infinite; }
+.atencion-icono svg { width: 100%; height: 100%; fill: none; stroke: #c98a00; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.atencion-icono svg path:first-child { fill: #ffd54a; }
+.atencion-icono svg path:nth-child(2) { stroke: #6b4a00; }
+.atencion-icono svg circle { fill: #6b4a00; stroke: none; }
+@keyframes atencion { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.atencion-titulo { font-size: .72rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--azul); margin-bottom: 8px; padding-left: .3em; }
+.atencion-texto { font-family: var(--sans); font-size: 1.02rem; line-height: 1.7; color: var(--tinta); }
+.atencion-texto strong { font-weight: 600; color: #0f2d5c; }
+.color-prohibido {
+  font-weight: 600; color: #0f2d5c;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.atencion-nota { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--plata-osc); }
+.color.azul { background: radial-gradient(circle at 35% 30%, #6fa6e0, #2f6db3); }
+.muestras { gap: 18px; }
+
+/* confirmación individual */
+.rsvp-pendiente { font-size: .95rem !important; color: var(--plata-osc); margin-top: 10px; }
+.rsvp-mensaje .ayuda { display: block; font-family: var(--sans); font-size: .78rem; color: var(--plata-osc); margin: -2px 0 8px; }
